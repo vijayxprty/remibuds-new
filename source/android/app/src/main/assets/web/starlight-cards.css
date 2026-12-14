@@ -1,0 +1,317 @@
+/* The same compact art tile appears on Today, in History and in Routines. */
+.playful .care-thumb.routine-tile {
+  width:var(--tile-size,56px);
+  height:var(--tile-size,56px);
+  flex:0 0 var(--tile-size,56px);
+  border-radius:17px;
+  overflow:hidden;
+  background:var(--ice);
+  color:var(--primary);
+}
+.playful .care-thumb.routine-tile.tile-todo { background:var(--lavender);color:var(--violet) }
+.playful .care-thumb.routine-tile.tile-walk { background:var(--green);color:var(--success) }
+.playful .care-thumb.routine-tile .card-art {
+  display:block;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+  margin:0;
+  object-fit:cover;
+  border-radius:0;
+  box-shadow:none;
+  animation:none;
+}
+
+.playful .shell .reminder-banner {
+  min-height:84px;
+  padding:14px;
+  margin:0 0 16px;
+  border:1px solid var(--softedge);
+  border-radius:19px;
+  background:var(--soft);
+  gap:11px;
+  flex-wrap:nowrap;
+}
+.playful .shell .reminder-banner>.ui-icon {
+  display:block;
+  align-self:center;
+  width:24px;
+  height:24px;
+  margin-inline-start:1px;
+  padding:0;
+  color:var(--amber);
+}
+.playful .shell .reminder-banner>div { display:block;flex:1;overflow-wrap:anywhere }
+.playful .shell .reminder-banner strong { font-size:.96875rem;line-height:1.25;font-weight:690;letter-spacing:-.024em;margin-bottom:4px }
+.playful .shell .reminder-banner small { color:var(--sub);font-size:.8125rem;font-weight:450;line-height:1.4;text-wrap:balance }
+.playful #banner-enable {
+  min-width:72px;
+  min-height:44px;
+  padding:9px 12px;
+  background:var(--gold);
+  color:var(--amber);
+  border:0;
+  border-radius:13px;
+  box-shadow:none;
+  font-size:.875rem;
+  font-weight:670;
+}
+
+.playful .shell :is(.card[data-occurrence],.card.water-garden,button.donate-row) {
+  margin:0 0 16px;
+  padding:18px;
+  background:var(--paper);
+  color:var(--ink);
+  border:1px solid var(--edge);
+  box-shadow:var(--shadow);
+  border-radius:23px;
+}
+.playful .card[data-occurrence] .topline { grid-template-columns:auto minmax(0,1fr) auto;gap:13px }
+.playful .card[data-occurrence] .topline>.ui-icon:last-child {
+  display:block;
+  height:18px;
+  width:18px;
+  color:var(--muted);
+}
+.playful .card[data-occurrence] h2,
+.playful .water-garden h2,
+.playful .donate-row strong {
+  font-weight:690;
+  font-size:1.1875rem;
+  line-height:1.25;
+  letter-spacing:-.037em;
+  margin:0;
+  overflow-wrap:anywhere;
+}
+.playful .card[data-occurrence] .routine-meta {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:5px 19px;
+  overflow:hidden;
+  margin-top:4px;
+  font-weight:520;
+  font-size:.84375rem;
+  line-height:1.3;
+  color:var(--sub);
+  letter-spacing:0;
+  font-variant-numeric:tabular-nums lining-nums;
+}
+.playful .card[data-occurrence] .time { position:relative;margin:0;color:inherit;font:inherit;letter-spacing:inherit;flex-wrap:nowrap }
+.playful .card[data-occurrence] .time::before {
+  content:"";
+  width:3px;
+  height:3px;
+  position:absolute;
+  inset-inline-start:-11px;
+  background:var(--muted);
+  border-radius:50%;
+}
+.playful .card[data-occurrence] .time .ui-icon { height:15px;width:15px }
+.playful .card[data-occurrence] .group-names { color:var(--sub);margin:14px 0 4px;font-size:.875rem }
+.playful .card[data-occurrence] .member { padding:16px 0 0;border-color:var(--divider) }
+.playful .card[data-occurrence] .member .row>div { flex:1 }
+.playful .card[data-occurrence] .member .row strong { font-size:1rem;font-weight:680 }
+.playful .card[data-occurrence] .member .row small { display:block;font-size:.84375rem;color:var(--sub);margin-top:4px }
+.playful .card[data-occurrence] .member-select { font-size:.8125rem;color:var(--primary);min-height:44px;margin-block:-6px }
+
+/* Legacy status-row and streak-pill declarations in playful.css are important. */
+.playful .card[data-occurrence] .status-row { margin:17px 0 0!important;gap:8px!important }
+.playful .card[data-occurrence] .status-row :is(.badge,.streak-pill) {
+  border:0!important;
+  padding:6px 11px!important;
+  font-size:.78125rem!important;
+  font-weight:635;
+  letter-spacing:.002em;
+  min-height:0;
+  max-width:100%;
+  line-height:1.36;
+  background:var(--bg);
+  color:var(--sub);
+}
+.playful .card[data-occurrence] .status-row .badge.is-recorded { background:var(--green);color:var(--success) }
+.playful .card[data-occurrence] .status-row .streak-pill { background:var(--gold)!important;color:var(--amber)!important }
+.playful .card[data-occurrence] .status-row .ui-icon { width:15px;height:15px;stroke-width:2.3 }
+.playful .card[data-occurrence] .record-copy {
+  margin:15px 0 0;
+  font-size:.9375rem;
+  line-height:1.46;
+  font-weight:450;
+  letter-spacing:-.012em;
+  color:var(--ink);
+  text-wrap:pretty;
+}
+.playful .card[data-occurrence] .recordtime {
+  margin:0;
+  font-size:inherit;
+  letter-spacing:-.015em;
+  color:var(--success);
+  font-weight:710;
+  font-variant-numeric:tabular-nums lining-nums;
+  white-space:nowrap;
+}
+.playful .card[data-occurrence] .count,
+.playful .card.water-garden .fineprint {
+  display:block;
+  margin:4px 0 0;
+  font-weight:450;
+  font-size:.8125rem;
+  color:var(--sub);
+  line-height:1.45;
+  letter-spacing:0;
+  text-wrap:pretty;
+}
+.playful .card[data-occurrence] .status-row+.count { margin-top:14px }
+.playful .card[data-occurrence] .quiet-actions {
+  border-top:1px solid var(--divider);
+  min-height:47px;
+  margin:15px 0 -10px;
+  justify-content:flex-start;
+}
+.playful .card[data-occurrence] .quiet-actions.split {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.95fr);
+  gap:8px;
+}
+.playful .card[data-occurrence] .quiet-actions.split button:last-child { position:relative }
+.playful .card[data-occurrence] .quiet-actions.split button:last-child::before {
+  content:"";
+  position:absolute;
+  inset-inline-start:-4px;
+  width:1px;
+  height:20px;
+  background:var(--divider);
+}
+.playful .card[data-occurrence] :is(.single-member,.member) { container-type:inline-size }
+@container (max-width:14.75rem) {
+  .playful .card[data-occurrence] .quiet-actions.split { display:flex;gap:0 }
+  .playful .card[data-occurrence] .quiet-actions.split button { flex-basis:100% }
+  .playful .card[data-occurrence] .quiet-actions.split button:last-child::before { display:none }
+}
+.playful .card[data-occurrence] .quiet-actions button,
+.playful .card.water-garden .water-title button {
+  padding:7px 0;
+  min-width:0;
+  min-height:44px;
+  gap:7px;
+  font-size:.84375rem;
+  font-weight:660;
+  color:var(--primary);
+  letter-spacing:-.012em;
+  border:0;
+  background:transparent;
+}
+.playful .card[data-occurrence] .quiet-actions button .ui-icon,
+.playful .water-garden .water-title button .ui-icon { width:17px;height:17px;flex:0 0 17px;stroke-width:2.1 }
+/* Let longer actions like Record injection use the available room. At
+   larger text scales, move the second action below the first as a unit. */
+.playful .card[data-occurrence] .card-actions {
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin:16px 0 0;
+}
+.playful .card[data-occurrence] .card-actions button { flex:1 1 max-content }
+.playful .card.water-garden .actions {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,7.5rem),1fr));
+  gap:10px;
+  margin:16px 0 0;
+}
+.playful .card[data-occurrence] .batch-slot button {
+  font-size:.875rem;
+  padding-inline:8px;
+  gap:6px;
+}
+.playful .card[data-occurrence] button .btn-label { text-wrap:balance }
+.playful .card[data-occurrence] .card-actions button,
+.playful .card.water-garden .actions button {
+  min-height:44px;
+  border-radius:15px;
+  box-shadow:none;
+  font-weight:660;
+  letter-spacing:-.012em;
+  padding:9px 6px;
+  font-size:.84375rem;
+}
+.playful .card[data-occurrence] .card-actions .primary,
+.playful .card.water-garden .actions .primary { background:var(--button);color:var(--ptext) }
+.playful .card[data-occurrence] .card-actions .ghost,
+.playful .card.water-garden .actions .ghost { background:var(--paper);color:var(--primary);border:1px solid var(--line) }
+
+.playful .card.water-garden :is(.water-title,.water-scene) {
+  gap:10px;
+  align-items:center;
+}
+.playful .card.water-garden .water-title h2 { font-size:.96875rem;text-wrap:balance }
+.playful .card.water-garden .water-title button { margin-block:-12px;gap:4px }
+.playful .card.water-garden .water-title .btn-label { position:static;clip:auto;width:auto;height:auto;overflow:visible }
+.playful .card.water-garden .water-scene { margin:12px 0;line-height:1.3 }
+.playful .card.water-garden .water-scene strong {
+  font-size:1.25rem;
+  margin:0;
+  font-weight:680;
+  letter-spacing:-.03em;
+  font-variant-numeric:tabular-nums lining-nums;
+  text-wrap:balance;
+}
+.playful .card.water-garden .water-scene small { margin:4px 0 0;font-size:.8125rem;color:var(--sub);line-height:1.35 }
+.playful .card.water-garden progress {
+  display:block;
+  height:8px;
+  width:100%;
+  margin-top:10px;
+  appearance:none;
+  border:none;
+  overflow:hidden;
+  border-radius:99px;
+  accent-color:var(--button);
+  background:var(--water);
+}
+.playful .card.water-garden progress::-webkit-progress-bar { background:var(--water) }
+.playful .card.water-garden progress::-webkit-progress-value { background:var(--button);border-radius:99px }
+.playful #visit-garden {
+  border:0;
+  flex:0 0 95px;
+  width:95px;
+  padding:10px 6px;
+  background:var(--ice);
+  border-radius:18px;
+  color:var(--primary);
+}
+.playful #visit-garden .garden-icon { display:grid;place-items:center;height:50px }
+.playful #visit-garden .plant-art { width:46px;height:50px }
+.playful #visit-garden .btn-label small { font-size:.75rem;font-weight:680;color:inherit }
+.playful .card.water-garden .fineprint { margin-top:14px }
+
+.playful .shell button.donate-row { gap:13px }
+.playful button.donate-row img { width:50px;height:50px;border-radius:17px;background:var(--sand) }
+.playful button.donate-row .btn-label { gap:4px }
+.playful button.donate-row strong { font-size:1rem }
+.playful button.donate-row small { font-size:.78125rem;font-weight:450;color:var(--sub);line-height:1.35 }
+.playful button.donate-row>.ui-icon { width:23px;height:23px;flex-basis:23px;color:var(--hue) }
+
+@media(max-width:397px) {
+  .playful .card.water-garden .water-title button { font-size:.8125rem }
+}
+@media(max-width:375px) {
+  .playful .shell :is(.card[data-occurrence],.card.water-garden,button.donate-row) { padding:16px }
+  .playful .card[data-occurrence] .count { font-size:.78125rem }
+  .playful .card[data-occurrence] .routine-meta { font-size:.8125rem }
+  .playful #visit-garden { width:83px;flex-basis:83px;padding:8px 3px }
+}
+@media(max-width:350px) {
+  .playful .shell .reminder-banner { gap:8px;padding:12px }
+  .playful .shell .reminder-banner strong { font-size:.875rem }
+  .playful .shell .reminder-banner small { font-size:.75rem }
+  .playful .shell .reminder-banner>.ui-icon { width:19px }
+  .playful #banner-enable { min-width:65px;padding:8px }
+  .playful .card[data-occurrence] .status-row :is(.badge,.streak-pill) { padding-inline:8px!important }
+  .playful .card[data-occurrence] .record-copy { font-size:.875rem }
+  .playful .card[data-occurrence] .routine-meta { font-size:.78125rem }
+  .playful .card[data-occurrence] .quiet-actions.split { grid-template-columns:minmax(0,.75fr) minmax(0,2fr) }
+  .playful .card[data-occurrence] .quiet-actions button { font-size:.78125rem;gap:4px }
+  .playful .card[data-occurrence] .card-actions button { gap:4px;letter-spacing:-.02em }
+  .playful .card.water-garden .water-scene strong { font-size:1rem }
+}

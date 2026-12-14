@@ -1,0 +1,188 @@
+/* Shared styling for the installed WebView and the offline app. */
+@font-face{font-family:"Noto Sans";font-style:normal;font-weight:100 900;font-display:swap;src:url("fonts/notosans.ttf") format("truetype")}
+/* Both fixed controls share the safe-area offset. Keep the entire last
+   action scrollable above them, without an overlay or a gutter in cards. */
+html:root{
+ --nav-base:calc(10px + env(safe-area-inset-bottom,0px));
+ --nav-height:max(70px,calc(52px + 1rem));
+ --nav-top:calc(var(--nav-base) + var(--nav-height));
+ --fab-base:calc(var(--nav-top) + 15px);
+ --fab-size:54px;
+ --clearance:calc(var(--nav-top) + 18px);
+ background:#f5f9fa;scroll-padding-block-end:var(--clearance)
+}
+html:root[data-theme=night]{background:#0e1c2a}
+html:root:has(.day-fab){--clearance:calc(var(--fab-base) + var(--fab-size) + 12px)}
+html body.playful{
+ --ink:#142f41;--sub:#4b6474;--paper:#fff;--bg:#f5f9fa;--edge:#dce7eb;--shadow:0 3px 9px #13334707,0 1px 2px #13334704;
+--primary:#006878;--button:#006b79;--ptext:white;--ice:#d9f2f1;--muted:#536d7d;--success:#146648;--green:#dff6e9;--amber:#965000;--gold:#fff0d0;--hue:#f04262;--rose:#ffedf1;--lavender:#eaeafa;--violet:#595397;--divider:#e6edef;--line:#d6e2e6;--soft:#fff7e6;--softedge:#f4dfad;--progress-track:#ffffffde;--water:#e4f5fe;--blue:#0b668f;--warm:#a9502c;--sand:#ffecdf;
+ --teal:var(--button);--deep:var(--primary);--mint:var(--ice);--accent:var(--primary);
+ min-height:100vh;background:var(--bg);color:var(--ink);font:450 1rem/1.4 "Noto Sans",system-ui,sans-serif;letter-spacing:-.005em;
+}
+html[data-theme=night] body.playful{
+ --bg:#0e1c2a;--ink:#eff6ff;--paper:#192c3d;--edge:#2a4052;--muted:#abc0cf;--sub:#b3c9d7;--primary:#7ae1df;--button:#70deda;--ptext:#042635;--ice:#164650;--green:#20473f;--success:#97edc4;--amber:#ffd079;--gold:#4a3b26;--hue:#ff8fa9;--rose:#4f3443;--lavender:#383756;--violet:#c0b9ff;--divider:#2b4154;--line:#385069;--soft:#332c23;--softedge:#594935;--progress-track:#0a203c;--water:#173e55;--blue:#90d9ff;--warm:#ffc499;--sand:#4e372e;--shadow:0 2px 8px #04142522;
+ --teal:var(--button);--deep:var(--primary);--mint:var(--ice);--accent:var(--primary);background:var(--bg);color:var(--ink)
+}
+.playful :is(button,input,textarea,select){font-family:inherit}
+.playful button{font-weight:680;letter-spacing:-.01em;-webkit-tap-highlight-color:transparent}
+.playful button:active{transform:scale(.98)}
+body.playful button.primary{background:var(--button);color:var(--ptext);box-shadow:none;border-color:transparent}
+body.playful button.ghost{background:var(--paper);color:var(--primary);box-shadow:none;border-color:var(--line)}
+body.playful .shell{padding:2px 18px var(--clearance);max-width:680px}
+body.playful :is(.card,.empty){margin:0 0 16px;padding:18px;border:1px solid var(--edge);border-radius:23px;box-shadow:var(--shadow);background:var(--paper)}
+.playful .shell>.brand-header:not(.day-hero){min-height:54px;margin:0 0 14px;gap:5px;padding:0!important}
+.playful .brand-header .brand{font-size:1.375rem;letter-spacing:-.9px;gap:8px;font-weight:815}
+.playful .brand-header .logo{position:relative;width:38px;height:38px;background:none;overflow:visible}
+.playful .brand-header .logo img{position:absolute;top:50%;left:50%;transform:translate(-50%,-52%);width:49px;height:49px;max-width:none;filter:drop-shadow(0 2px 1px #18445516)}
+.playful .brand-header .private{display:flex;align-items:center;justify-content:flex-end;min-width:0;max-width:none;gap:5px;color:var(--sub);font-weight:530;font-size:.75rem;margin:0}
+.playful .brand-header .private>span{max-width:none}
+.playful .brand-header .private>.ui-icon{width:15px;height:15px}
+.playful .brand-header .private #donate-top{display:grid;place-items:center;background:none;color:var(--hue);min-width:44px;min-height:44px;margin:0 -10px 0 4px;padding:0;border:0;gap:0}
+.playful #donate-top .ui-icon{height:23px;width:23px}
+.playful :is(#donate-top,[data-day]) .btn-label:empty{display:none}
+.playful .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.playful .shell .day-hero{margin:0 0 18px;padding:0;border:0;background:none}
+.playful .shell .day-hero .heading{display:flex;align-items:center;justify-content:space-between;min-height:48px;gap:12px;margin:0}
+.playful .shell .day-hero h1{font-size:1.875rem;font-weight:765;letter-spacing:-1.15px;color:var(--ink)}
+.playful .shell .day-hero .heading .hero-date{margin:5px 0 0!important;color:var(--sub);font-size:.92rem}
+.playful #add-top-routines{width:auto;min-height:44px;height:auto;gap:5px;padding:10px 16px 10px 11px;border-radius:16px;font-size:.94rem}
+.playful #add-top-routines .ui-icon{width:22px;height:22px}
+.playful .shell .day-hero .date-nav{display:grid;grid-template-columns:44px minmax(0,1fr) auto 44px;gap:10px;margin:0;border:0;padding:0;align-items:center}
+.playful .shell .day-hero .heading+.date-nav{margin-top:15px}
+.playful .shell .date-nav .hero-date{font-size:.96875rem;line-height:1.24;letter-spacing:-.35px;text-align:center;min-width:0;font-weight:635;color:var(--ink);text-wrap:balance}
+.playful .shell .day-hero .date-nav button[data-day]{width:44px;height:44px;min-height:44px;min-width:0;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--ink);gap:0}
+.playful .shell .day-hero .date-nav button[data-day] .ui-icon{display:block;flex:0 0 19px;width:19px;height:19px;stroke-width:2.5}
+.playful .shell #date-today{color:var(--primary);min-width:73px;border:0;background:var(--ice);border-radius:24px;min-height:40px;padding:7px 12px;font-size:.875rem}
+.playful .shell .day-progress{padding:0;min-height:clamp(112px,28vw,168px);isolation:isolate;position:relative;margin:0 0 16px;border-radius:23px;border:0;color:#133951;background:#cff0fa url('art/garden-day.svg') center/100% 100% no-repeat}
+[data-theme=night] .playful .shell .day-progress{color:#f0f8ff;background:#22395c url('art/garden-night.svg') center/100% 100% no-repeat}
+.playful .shell .day-progress>div{flex:0 1 42%;margin:10px 0 18px 20px}
+.playful .day-progress .readout{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 8px;letter-spacing:-.3px;line-height:1.2}
+.playful .shell .day-progress .readout strong{font-size:1.8125rem;letter-spacing:-1px;font-weight:775;white-space:nowrap;color:inherit}
+.playful .day-progress i{font-size:1.25rem;opacity:.77;font-weight:600;font-style:normal}
+.playful .shell .day-progress .progress-caption{font-size:.94rem;margin:0;font-weight:620;color:inherit}
+.playful .shell .day-progress progress{appearance:none;-webkit-appearance:none;display:block;width:100%;overflow:hidden;height:9px;margin-top:8px;background:var(--progress-track);color:var(--button)}
+.playful .shell .day-progress progress::-webkit-progress-bar{background:var(--progress-track)}
+.playful .shell .day-progress progress::-webkit-progress-value{background:var(--button);border-radius:12px}
+.playful .shell .footer{font-weight:450;line-height:1.6;margin:18px 0 0;font-size:.75rem;color:var(--sub);text-wrap:balance}
+.playful .shell .footer-credit{margin-top:10px}
+.playful .shell .footer-credit a{color:var(--primary)}
+.playful #toast:not(:empty){bottom:calc(var(--nav-top) + 14px);background:#142f41;color:white}
+.playful:has(.day-fab) #toast:not(:empty){bottom:calc(var(--fab-base) + var(--fab-size) + 12px)}
+/* Separate hit areas. No full-width overlay, mask, blur or scrim around the controls. */
+.playful #app nav.star-nav{position:fixed;z-index:20;bottom:var(--nav-base);left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:652px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;min-height:var(--nav-height);gap:0;margin:0;padding:0;overflow:hidden;border:0;border-radius:26px;background:linear-gradient(105deg,#193756,#142b49 55%,#1c3a59);backdrop-filter:none;box-shadow:inset 0 1px 1px #ffffff24}
+[data-theme=night] .playful #app nav.star-nav{background:linear-gradient(110deg,#243f63,#1a3153 55%,#233d60);box-shadow:inset 0 0 0 1px #38506f}
+.playful #app nav.star-nav button{display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:var(--nav-height);min-width:0;height:auto;gap:2px;box-shadow:none;background:none;color:#d7e5f6;padding:7px 0;border:0;outline-offset:-5px;font-size:min(.75rem,4vw);font-weight:560}
+.playful #app nav.star-nav .btn-label{font-size:inherit;line-height:1.32;white-space:nowrap}
+.playful #app nav.star-nav button.selected{color:#ffda79;font-weight:725}
+.playful .star-nav .mark{position:relative;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;flex:none}
+.playful #app .star-nav .mark .ui-icon{width:23px;height:23px}
+.playful .star-nav .selected .mark{background:linear-gradient(150deg,#ffe998,#ffc551);box-shadow:0 2px 6px #07142638,0 0 17px #ffda8042}
+.playful #app .star-nav .mark .solid{color:#172f4e;width:21px;height:21px}
+.playful .star-nav .mark .glints{position:absolute;display:block;top:2px;left:-14px;width:64px;height:24px;color:#ffdb76;pointer-events:none}
+.playful #app .day-fab{position:fixed;z-index:19;right:max(19px,calc(50% - 321px));bottom:var(--fab-base);padding:0;width:var(--fab-size);min-height:var(--fab-size);height:var(--fab-size);color:#162f4d;background:linear-gradient(150deg,#ffe998,#ffc551);border:0;border-radius:50%;box-shadow:0 2px 6px #86570a22,inset 0 1px 2px #ffffffe0,inset 0 -1px 1px #d8861326}
+.playful .day-fab .ui-icon{display:block;width:30px;height:30px;stroke-width:2.15}
+@media(max-width:375px){
+ body.playful .shell{padding-inline:15px}
+ .playful .brand-header .logo{width:34px;height:34px}
+ .playful .brand-header .logo img{width:44px;height:44px}
+ .playful .brand-header .brand{font-size:1.2rem;gap:7px}
+ .playful .brand-header .private{font-size:.69rem;gap:4px}
+ .playful .shell .day-hero .date-nav{gap:6px}
+ .playful .shell .date-nav .hero-date{font-size:.9rem}
+ .playful .shell .day-progress>div{margin-left:14px;flex-basis:46%}
+ .playful .shell .day-progress .readout strong{font-size:1.58rem}
+ .playful .shell .day-progress .progress-caption{font-size:.8rem}
+ .playful #app .day-fab{right:16px}
+}
+@media(max-width:350px){
+ .playful .brand-header .private>span{max-width:58px}
+ .playful .brand-header .brand{font-size:1.1rem}
+ .playful .shell #date-today{min-width:60px;padding:6px 9px}
+ .playful .shell .date-nav .hero-date{font-size:.84rem}
+ .playful .shell .day-progress .readout strong{font-size:1.38rem}
+ .playful #app nav.star-nav button{font-size:min(.7rem,4vw)}
+}
+@media(orientation:landscape) and (max-height:520px) and (min-width:540px){
+ html:root{--nav-height:52px;--fab-size:48px}
+ .playful #app nav.star-nav button{flex-direction:row;gap:9px;padding:6px 0;font-size:min(.75rem,2.4vw)}
+ .playful .star-nav .mark{width:32px;height:32px}
+ .playful .star-nav .mark .glints{top:1px;left:-11px;width:54px;height:20px}
+}
+.playful #app .shell .card .quiet-actions.split{grid-template-columns:minmax(0,.8fr) minmax(0,2fr)}
+.playful #modal :is(input,select,textarea){font-weight:500;line-height:1.4}
+.playful #modal label{font-weight:660}
+/* The dialog scrolls. Its opaque header spans the entire inside of the frame,
+   including the focus outlines beyond the field edges. */
+.playful #modal{
+ --gutter:clamp(16px,5.3vw,24px);
+ padding:0 var(--gutter) var(--gutter);
+ scroll-padding:calc(var(--header-height,72px) + 10px) 0 14px
+}
+.playful #modal .dialoghead{
+ position:sticky;top:0;z-index:5;gap:12px;
+ margin:0 calc(-1 * var(--gutter)) 18px;padding:14px var(--gutter);
+ background:var(--paper);border-bottom:1px solid var(--line)
+}
+.playful #modal .dialoghead h2{
+ font-size:1.1875rem;font-weight:740;line-height:1.25;overflow-wrap:anywhere;
+ max-height:max(2.5em,30dvh);overflow-y:auto
+}
+@media(max-height:500px){
+ .playful #modal .dialoghead{padding-block:7px;margin-bottom:12px}
+}
+/* Keep the hour, minute and period on the same baseline. Reflow the
+   period and remove action together if larger text needs more room. */
+.playful #modal :is(#time-list,#reported-time,#type-picker){container-type:inline-size}
+.playful #modal .time-row{
+ display:grid;align-items:center;gap:6px;
+ grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+ grid-auto-flow:column;grid-auto-columns:auto;
+ padding:0;margin:10px 0 12px;background:none
+}
+.playful #modal .time-row:has(.time-period){grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) minmax(0,1.16fr)}
+.playful #modal .time-row label{min-width:0}
+.playful #modal .time-row select{
+ margin:0;min-width:0!important;min-height:48px;
+ padding:9px 21px 9px 7px;text-align:center;font-size:.9375rem;font-weight:610;
+ font-variant-numeric:tabular-nums;background-position:right 5px center;background-size:16px;
+ border-radius:14px
+}
+.playful #modal .time-colon{color:var(--sub);font-size:1rem;padding:0;line-height:1}
+.playful #modal .time-row .remove-time{
+ width:44px;min-height:48px;gap:0;padding:0;border-radius:14px;box-shadow:none;
+ color:var(--primary);background:var(--ice);border:0
+}
+.playful #modal .time-row .remove-time svg{width:21px;height:21px}
+.playful #modal .days label{min-height:46px;justify-content:center;gap:5px}
+.playful #modal .days input{min-height:18px;min-width:18px;margin:0}
+.playful #modal :is(input,textarea)::placeholder{color:var(--muted);opacity:1}
+[data-theme=night] .playful #modal :is(input,select,textarea):not([type=radio],[type=checkbox]){
+ border-color:#69869a;color-scheme:dark
+}
+[data-theme=night] .playful select{
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23bad4e6' stroke-width='2.25' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+}
+@container (max-width:15.75rem){
+ .playful #modal .time-row:has(.time-period){grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-auto-flow:row}
+ .playful #modal .time-row label:has(.time-period){grid-column:1}
+ .playful #modal .time-row:has(.time-period) .remove-time{grid-column:3;justify-self:end}
+}
+.playful #modal .type-tabs{grid-template-columns:repeat(auto-fit,minmax(min(100%,5rem),1fr));gap:9px}
+.playful #modal .type-tabs label{font-size:.8rem;line-height:1.3;padding:10px 4px}
+.playful #modal .type-tabs label>span>span{overflow-wrap:normal;text-wrap:balance}
+[data-theme=night] .playful #modal .type-tabs .ui-icon{color:var(--sub)}
+[data-theme=night] .playful #modal .type-tabs label:has(:checked) .ui-icon{color:var(--primary)}
+/* Three short activity names above two longer names. */
+.playful #modal .type-tabs:has(.type-outing){grid-template-columns:repeat(6,minmax(0,1fr))}
+.playful #modal .type-tabs:has(.type-outing) label{grid-column:span 2}
+.playful #modal .type-tabs label:is(.type-outing,.type-custom){grid-column:span 3}
+@container (max-width:13rem){
+ .playful #modal .type-tabs:has(.type-outing) label{grid-column:span 3}
+ .playful #modal .type-tabs label:is(.type-outing,.type-custom){grid-column:span 6}
+}
+@media(max-width:365px){
+ .playful #modal{--gutter:16px}
+ .playful #modal #routine-form :is([name=name],[name=family]){font-size:.81rem;padding-inline-start:9px}
+ .playful #modal #routine-form [name=family]{padding-inline-end:27px;background-position:right 6px center;font-size:.79rem}
+ .playful #app:has(.day-fab) .shell :is(.card-actions) button{padding-inline:3px;gap:4px;font-size:.79rem}
+}

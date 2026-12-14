@@ -1,0 +1,8 @@
+plugins { id 'com.android.application' }
+android { namespace 'app.dailycare'; compileSdk 36
+ defaultConfig { applicationId 'app.remybirds'; minSdk 26; targetSdk 36; versionCode 26; versionName '2.4.4'; testInstrumentationRunner 'app.dailycare.ReminderInstrumentation' }
+ signingConfigs { production { if (System.getenv('CARE_KEYSTORE')) storeFile file(System.getenv('CARE_KEYSTORE')); storePassword System.getenv('CARE_STORE_PASSWORD'); keyAlias (System.getenv('CARE_KEY_ALIAS') ?: 'remybirds'); keyPassword System.getenv('CARE_KEY_PASSWORD') } }
+ testBuildType = providers.gradleProperty('remibudsTestBuildType').getOrElse('release')
+ buildTypes { release { if (System.getenv('CARE_KEYSTORE')) { signingConfig signingConfigs.production }; minifyEnabled false } }
+}
+dependencies { testImplementation 'junit:junit:4.13.2'; testImplementation 'org.json:json:20250517' }

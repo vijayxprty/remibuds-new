@@ -1,0 +1,180 @@
+/* Routines and History share the same heading, art and actions as Streaks. */
+.playful .record-lead{display:flex;align-items:center;gap:13px}
+.playful .record-lead>div{min-width:0;flex:1}
+.playful .card .record-lead h2{margin:0;font-size:19px;letter-spacing:-.035em;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
+.playful .record-lead small{display:block;margin:4px 0 0;font-size:13.5px;color:var(--sub);line-height:1.45;font-weight:510;overflow-wrap:anywhere}
+.playful .record-lead .schedule-time{white-space:nowrap}
+.playful .record-lead small .ui-icon{width:15px;height:15px;vertical-align:-2px;margin:0 4px 0 1px}
+.playful :is(.routine-card,.streak-card) .streak-pill,
+.playful .history-card .badge{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:640;line-height:1.36;letter-spacing:-.01em;padding:6px 11px;margin:17px 0 0;border:0;border-radius:20px;background:var(--gold);color:var(--amber)}
+.playful :is(.routine-card,.streak-card,.history-card) :is(.badge,.streak-pill) .ui-icon{width:15px;height:15px;stroke-width:2.3}
+.playful .streak-card .streak-row{margin:15px 0 0!important}
+.playful .streak-card .streak-pill{margin:0}
+.playful .streak-card .streak-best{font-size:13px!important;font-weight:520!important;color:var(--sub)!important}
+.playful .history-card .badge{background:var(--bg);color:var(--sub);padding:5px 9px;margin:0;flex:none}
+.playful .history-card .badge.is-recorded{color:var(--success);background:var(--green)}
+.playful .history-list{margin:16px 0}
+.playful .history-card .record-details{display:grid;gap:9px;margin:16px 0 0;font-size:13px;font-weight:500;color:var(--sub);line-height:1.4;letter-spacing:-.01em}
+.playful .record-details>div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 7px}
+.playful .record-details dt{font-weight:615}
+.playful .record-details dd{margin:0 0 0 auto;text-align:right;overflow-wrap:anywhere}
+.playful .record-details .report,.playful .record-details .report dt{color:var(--ink);font-size:14px;font-weight:680}
+.playful :is(.history-card,.routine-card) .quiet-actions{display:flex;justify-content:space-between;align-items:stretch;gap:4px;min-height:48px;padding:0;margin:13px 0 -10px;border-top:1px solid var(--divider)}
+.playful :is(.history-card,.routine-card) .quiet-actions .link{min-width:0;flex-direction:row;gap:5px;min-height:46px;justify-content:center;padding:6px 0;font-size:13px;font-weight:650;color:var(--primary);letter-spacing:-.016em}
+.playful :is(.history-card,.routine-card) .quiet-actions .link .ui-icon{flex:0 0 17px;width:17px;height:17px}
+.playful .history-card .quiet-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.playful .history-card .quiet-actions .link+.link{position:relative}
+.playful .history-card .quiet-actions .link+.link:before{content:"";position:absolute;left:-2px;top:calc(50% - 10px);height:20px;width:1px;background:var(--divider)}
+.playful .shell .card button.link.danger{color:#b33049}
+[data-theme=night] .playful .shell .card button.link.danger{color:#ff9eae}
+.playful .shell .filter-label{font-size:14px;font-weight:660;margin:24px 0 8px}
+.playful .shell #history-filter,.playful .shell #routine-search{background-color:var(--paper);color:var(--ink);font-size:15px;font-weight:535;letter-spacing:-.015em;border-radius:15px;min-height:50px;border:1px solid var(--line);margin:0}
+.playful .shell #history-filter{padding:0 42px 0 15px;text-overflow:ellipsis}
+.playful .shell #routine-search{padding:0 16px 0 45px}
+.playful .shell #routine-search::placeholder{color:var(--muted);opacity:1}
+.playful .shell .routine-search,.playful [data-screen=Routines] .toolbar{margin:16px 0}
+.playful .shell #group-add,.playful .shell .list-add{width:100%;min-height:50px;font-size:15px;font-weight:640;border-radius:15px;letter-spacing:-.015em}
+.playful .shell #group-add{background:var(--paper);border:1px solid var(--line);color:var(--primary)}
+.playful .shell .list-add{background:var(--button);border:0;color:var(--ptext);margin:0 0 16px}
+.playful .shell [data-routine-search][hidden],.playful .shell #routine-search-empty[hidden]{display:none!important}
+.playful .shell .group-card p,.playful .shell .group-card h2{overflow-wrap:anywhere}
+
+/* Dialog actions share the available width according to their labels.
+   With large text, each button can move to its own row without clipping. */
+.playful #modal .actions>button:is(.primary,.ghost){
+  flex:1 1 max-content;
+  min-height:48px;
+  padding:10px 12px;
+  gap:6px;
+  font-size:.90625rem;
+  font-weight:660;
+  letter-spacing:-.015em;
+  border-radius:15px;
+}
+.playful #modal .actions>button .ui-icon{width:18px;height:18px;flex:0 0 18px}
+.playful #modal .actions>#detail-delete{flex-basis:100%;justify-content:flex-start}
+.playful #modal :is(#additional,#detail-delete){padding-inline:0;text-align:start}
+.playful #modal :is(.primary,.ghost,.link) .btn-label{text-wrap:balance}
+.playful #modal p{overflow-wrap:anywhere}
+
+/* More and its nested pages. */
+.playful [data-screen=Settings] .card{font-size:14px;line-height:1.5;letter-spacing:-.008em;padding-block:20px}
+.playful [data-screen=Settings] .card h2{font-size:19px;font-weight:690;letter-spacing:-.03em;line-height:1.32;margin:0;text-align:left;text-wrap:pretty}
+.playful [data-screen=Settings] .card h2>.ui-icon{color:var(--primary);width:20px;height:20px;vertical-align:-3px;margin-right:9px}
+.playful [data-screen=Settings] .card p,.playful [data-screen=Settings] .nudge-block>small{font-size:14px;line-height:1.55;color:var(--sub);text-wrap:pretty;margin:10px 0 0;overflow-wrap:anywhere}
+.playful [data-screen=Settings] .card .fineprint,.playful [data-screen=Settings] .card small{color:var(--sub);font-size:13px;line-height:1.5}
+.playful [data-screen=Settings] .card strong{font-size:15px;font-weight:665;letter-spacing:-.015em;line-height:1.36;color:var(--ink)}
+.playful [data-screen=Settings] .card :is(.ghost,.primary,.chips button,.link){display:inline-flex;align-items:center;justify-content:center;gap:7px;border-radius:14px;min-height:46px;min-width:0;padding:9px;background:transparent;color:var(--primary);border:1px solid var(--line);font-size:14px;font-weight:655;line-height:1.35;letter-spacing:-.015em;box-shadow:none}
+.playful [data-screen=Settings] .card :is(.ghost,.primary,.chips button,.link) .ui-icon{flex:0 0 18px;width:18px;height:18px}
+.playful [data-screen=Settings] .card button.link{min-height:44px;padding:5px 0;border:0;border-radius:9px}
+.playful [data-screen=Settings] .card :is(.primary,.chips button.selected){background:var(--button);color:var(--ptext);border-color:var(--button)}
+.playful [data-screen=Settings] .card .chips,.playful [data-screen=Settings] .card .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:15px 0 0}
+.playful [data-screen=Settings] .card .chips button{flex-direction:row;font-size:13px;padding-inline:5px}
+.playful [data-screen=Settings] .card .appearance-options{grid-template-columns:repeat(3,minmax(0,1fr))}
+.playful [data-screen=Settings] .card .appearance-options button{gap:6px}
+.playful [data-screen=Settings] .card .menu-row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0;padding:16px 0;border-radius:0;border:0;border-bottom:1px solid var(--divider);background:none;box-shadow:none}
+.playful [data-screen=Settings] .card .menu-icon{width:42px;height:42px;border-radius:14px;background:var(--ice);color:var(--primary)}
+.playful [data-screen=Settings] .card [data-subpage=streaks] .menu-icon{background:var(--gold);color:var(--amber)}
+.playful [data-screen=Settings] .card .menu-icon .ui-icon{width:21px;height:21px}
+.playful [data-screen=Settings] .card .menu-chev{color:var(--muted)}
+.playful [data-screen=Settings] .card .menu-chev .ui-icon{width:17px;height:17px}
+.playful [data-screen=Settings] .card .menu-row .btn-label{gap:3px}
+.playful [data-screen=Settings] .card .menu-row small{font-weight:470;letter-spacing:-.008em;margin:0}
+.playful [data-screen=Settings] .nudge-block{margin-top:12px}
+.playful [data-screen=Settings] .switch-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.playful [data-screen=Settings] .switch-row{display:flex;flex:none;flex-direction:row-reverse;gap:7px;font-size:13px;font-weight:600;line-height:1.35;margin:0;color:var(--sub)}
+.playful [data-screen=Settings] .switch-row:has(input:checked){color:var(--primary)}
+.playful [data-screen=Settings] .switch{display:grid;place-items:center;min-width:44px;min-height:44px;cursor:pointer}
+.playful [data-screen=Settings] .switch input{inset:0;border:0;min-height:0;padding:0}
+.playful [data-screen=Settings] .switch-track{width:42px;height:25px;background:var(--muted);pointer-events:none}
+.playful [data-screen=Settings] .switch-thumb{height:19px;width:19px;background:var(--paper)}
+.playful [data-screen=Settings] input:checked+.switch-track{background:var(--button)}
+.playful [data-screen=Settings] input:checked+.switch-track .switch-thumb{left:20px;background:var(--ptext)}
+.playful [data-screen=Settings] .card :is(.nudge-block>div>label:not(.switch-row),.timing-card>label,.sound-card>label){display:block;color:var(--ink);font-size:14.5px;font-weight:650;letter-spacing:-.007em;margin:18px 0 9px}
+.playful [data-screen=Settings] .nudge-block .switch-heading+small{margin:6px 0 0;font-size:14px}
+.playful [data-screen=Settings] #nudge-hours{display:block;background-color:var(--bg);border:1px solid var(--line);width:100%;border-radius:14px;min-height:48px;padding:0 40px 0 14px;font-size:14px;font-weight:510;color:var(--ink);text-overflow:ellipsis}
+.playful [data-screen=Settings] .nudge-block select+small{margin-top:10px}
+.playful [data-screen=Settings] .card .status-line{margin-top:12px;font-size:14px;font-weight:630;color:var(--amber)}
+.playful [data-screen=Settings] .card .status-line.ready{color:var(--success)}
+.playful [data-screen=Settings] .phone-card .actions{grid-template-columns:1.38fr 1fr}
+.playful [data-screen=Settings] .permission-list{margin:8px 0 16px}
+.playful [data-screen=Settings] .permission-row{min-height:69px;padding:12px 0;align-items:center;border-bottom:1px solid var(--divider)}
+.playful [data-screen=Settings] .card .permission-row strong{font-size:14.5px}
+.playful [data-screen=Settings] .card .permission-row .link{font-size:13.5px}
+.playful [data-screen=Settings] .early-card .switch-heading{margin:-8px 0}
+.playful [data-screen=Settings] .early-card .early-preview{background:var(--bg)!important;border-color:var(--divider)!important;margin:17px 0!important;padding:14px!important}
+.playful [data-screen=Settings] .early-card .early-notif{background:none}
+.playful [data-screen=Settings] .early-card .early-preview-label{color:var(--sub)!important;font-size:12px!important;font-weight:580!important}
+.playful [data-screen=Settings] .early-card .early-notif-icon{width:37px!important;height:37px!important;flex-basis:37px!important;background:var(--ice)!important;color:var(--primary)!important}
+.playful [data-screen=Settings] .early-card .early-notif strong{color:var(--ink)!important;font-size:14px!important}
+.playful [data-screen=Settings] .early-card .early-notif small{color:var(--sub)!important;font-size:12.5px!important}
+.playful [data-screen=Settings] .early-card .early-detail{color:var(--sub)!important;font-size:13px!important;margin:0!important}
+.playful [data-screen=Settings] .card :is([data-early-test],#zone-confirm,.donate-section .primary){margin-top:15px;width:100%}
+
+/* Playback is a separate target, so previewing never changes the selected tone. */
+.playful [data-screen=Settings] .card .chips[aria-label="Reminder sound"]{grid-template-columns:1fr 1.13fr;margin-bottom:16px}
+.playful [data-screen=Settings] .sound-card .tone-list{grid-template-columns:minmax(0,1fr);gap:8px;margin:10px 0}
+.playful [data-screen=Settings] .sound-card .tone-option{padding:5px 6px 5px 13px;gap:6px;border-radius:15px;background:var(--paper);color:var(--ink);border:1px solid var(--line)}
+.playful [data-screen=Settings] .sound-card .tone-option:has(input:checked){background:var(--ice);border-color:var(--primary)}
+.playful [data-screen=Settings] .tone-option label{flex:1;display:flex;gap:10px;align-items:center;min-width:0;min-height:44px;margin:0;font-size:14px;font-weight:620;line-height:1.4;overflow-wrap:anywhere;cursor:pointer;color:inherit}
+.playful [data-screen=Settings] .tone-option input{margin:0;accent-color:var(--primary);width:18px;min-height:0;height:18px;flex:none}
+.playful [data-screen=Settings] .tone-option .tone-preview{width:44px;height:44px;min-height:44px;border:0;background:none;box-shadow:none;color:var(--primary);padding:0;gap:0}
+.playful [data-screen=Settings] .sound-card :is(#tones-more,#pick-audio){border:none;padding:5px 0;min-height:44px;margin:0;font-size:13.5px}
+.playful [data-screen=Settings] .sound-card #tones-more{margin-right:14px}
+.playful [data-screen=Settings] .card .notice{margin:16px 0 0;background:var(--soft);color:var(--amber);border:1px solid var(--softedge);padding:13px 15px;font-size:13px}
+.playful [data-screen=Settings] .card .notice strong{color:inherit;font-size:14px}
+.playful [data-screen=Settings] .ring-warning .actions{display:block;margin-top:8px}
+.playful [data-screen=Settings] .ring-warning .actions .ghost{background:var(--paper);width:100%}
+.playful [data-screen=Settings] .timing-card .chips{grid-template-columns:1.46fr 1fr;margin-top:0}
+.playful [data-screen=Settings] .timing-card .chips[aria-label="Snooze length"]{grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.playful [data-screen=Settings] .timing-card .chips button[data-duration]{padding-inline:1px}
+.playful [data-screen=Settings] .records-card .actions{display:block;margin:12px 0 0}
+.playful [data-screen=Settings] .records-card button:is(.ghost,.link){display:flex;justify-content:flex-start;min-height:53px;width:100%;padding:8px 0;text-align:left;border:0;border-top:1px solid var(--divider);border-radius:0;gap:12px;font-size:14.5px}
+.playful [data-screen=Settings] .records-card #delete{margin-bottom:-7px}
+.playful [data-screen=Settings] .donate-section{display:block;text-align:left}
+.playful [data-screen=Settings] .donate-intro{display:flex;align-items:center;gap:12px;margin-top:15px}
+.playful [data-screen=Settings] .donate-intro .donate-art{width:74px;height:74px;object-fit:cover;border-radius:19px;margin:0;animation:none}
+.playful [data-screen=Settings] .donate-intro p{margin:0}
+.playful [data-screen=Settings] .donate-section .qr-button{display:block;margin:18px auto 14px;width:min(220px,100%);padding:4px;background:white;border:1px solid #c9dce0;border-radius:16px}
+.playful [data-screen=Settings] .qr-button .donate-qr{width:100%;display:block;border-radius:14px}
+.playful [data-screen=Settings] .qr-button+p{max-width:270px;font-size:13px;text-align:center;margin:auto}
+.playful [data-screen=Settings] .card .upi-row{gap:4px 8px;font-size:13px;margin-bottom:-5px}
+.playful [data-screen=Settings] .card .upi-row strong{font-size:13.5px}
+.playful [data-screen=Settings] .upi-row #copy-upi-settings{min-width:44px}
+.playful [data-screen=Settings] .about-card p{font-size:13px;font-weight:630;color:var(--primary)}
+.playful [data-screen=Settings] .about-card>small{display:block;margin-top:10px}
+.playful [data-screen=Settings] .about-card .menu-row{border-top:1px solid var(--divider);border-bottom:0;margin:16px 0 -6px;padding:16px 0 0}
+.playful [data-screen=Settings] .empty-copy{padding:0;text-align:left;color:var(--sub);font-size:14px;line-height:1.55;margin:14px 0 18px}
+.playful [data-screen=Settings] .subpage-head{margin:10px 0 16px;gap:10px}
+.playful [data-screen=Settings] .subpage-head h2{font-size:23px;line-height:1.28;letter-spacing:-.03em}
+.playful [data-screen=Settings] [data-back-more]{color:var(--primary);padding-inline:0;min-height:44px;font-size:14px}
+.playful [data-screen=Settings] .add-circle-btn{background:var(--button);color:var(--ptext);width:46px;height:46px;min-height:46px;flex:none;border:0;padding:0;box-shadow:none}
+.playful [data-screen=Settings] .text-card{padding:15px 16px 9px!important;border-radius:19px;margin-bottom:12px}
+.playful [data-screen=Settings] .card .text-row{gap:14px!important}
+.playful [data-screen=Settings] .card .text-main strong{overflow-wrap:anywhere!important}
+.playful [data-screen=Settings] .card .text-delete .ui-icon{width:15px;height:15px;flex-basis:15px}
+.playful [data-screen=Settings] .card .text-delete{gap:5px;min-height:44px!important;font-size:13px!important;margin:0!important}
+
+@media(max-width:397px){
+ .playful [data-screen=Settings] .card .chips[aria-label="Reminder sound"]{grid-template-columns:1fr}
+ .playful .history-card .record-lead{--tile-size:46px;gap:9px}
+ .playful .history-card .badge{font-size:11.5px}
+ .playful .routine-card .quiet-actions button.link{flex-direction:column;min-width:44px;font-size:13px;padding:8px 0}
+}
+@media(max-width:370px){
+ .playful .history-card .record-lead{--tile-size:40px;gap:8px;flex-wrap:wrap}
+ .playful .history-card .record-lead>div{min-width:90px}
+ .playful .record-details>div{display:block}
+ .playful .record-details dd{text-align:left;margin-top:2px}
+ .playful [data-screen=Settings] .card .appearance-options button{flex-direction:column}
+ .playful [data-screen=Settings] .switch-heading{gap:8px}
+ .playful [data-screen=Settings] .switch-row{gap:5px;font-size:12px}
+ .playful [data-screen=Settings] .card .permission-row strong,.playful [data-screen=Settings] .card .menu-row strong{font-size:14px}
+ .playful [data-screen=Settings] .phone-card .actions{grid-template-columns:1.55fr 1fr;gap:6px}
+ .playful [data-screen=Settings] .phone-card .actions button{font-size:13px;padding-inline:4px}
+ .playful [data-screen=Settings] .timing-card .chips[aria-label="Snooze length"]{gap:5px}
+ .playful [data-screen=Settings] .timing-card .chips button[data-duration],.playful [data-screen=Settings] .card .upi-row strong{font-size:12.5px}
+ .playful [data-screen=Settings] .card .upi-row{display:grid;grid-template-columns:minmax(0,1fr) auto;overflow-wrap:anywhere}
+ .playful [data-screen=Settings] .card .upi-row strong{grid-column:1}
+ .playful [data-screen=Settings] .upi-row #copy-upi-settings{grid-column:2;grid-row:1 / span 2}
+}

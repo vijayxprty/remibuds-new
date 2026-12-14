@@ -1,0 +1,122 @@
+/* The water meter and both action rows share the same trailing edge. */
+.playful #app .card.water-garden .water-title{justify-content:space-between}
+.playful .card.water-garden .water-title button{flex:none}
+.playful #app .card.water-garden .water-scene{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;margin-block:16px}
+.playful #app .card.water-garden .water-scene>div{min-width:0}
+.playful #app .card.water-garden #visit-garden{display:grid;min-width:0;width:clamp(87px,27vw,114px);padding:7px 2px 10px;background:var(--ice);box-shadow:none;color:var(--primary)}
+.playful #app .water-garden #visit-garden .garden-icon{height:60px}
+.playful #app #visit-garden .plant-art{height:60px;width:60px;display:block;object-fit:contain}
+.playful #app .card.water-garden #visit-garden small{margin:3px 0 0;line-height:1.26;color:inherit}
+.playful #app .water-garden #water-undo{padding-inline:4px}
+.playful #app .card.water-garden .actions{width:100%}
+.playful #app .water-garden #water-undo .ui-icon{display:none}
+.playful #toast:not(:empty){pointer-events:none}
+.playful #toast button{pointer-events:auto}
+.playful #modal:has(.garden-visit){
+ margin:auto;inset:0;padding:0;max-width:100%;width:min(100%,680px);max-height:100%;height:100dvh;
+ border:0;border-radius:0;background:var(--paper);color:var(--ink);box-shadow:none;
+ overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
+}
+html:has(#modal[open] .garden-visit){overflow:hidden}
+.playful #modal:has(.garden-visit) .dialoghead{
+ margin:0;padding:10px 18px 4px 22px;background:#b5eafa;color:#123b51;position:sticky;top:0;
+ z-index:5;border:0;gap:12px;align-items:center;min-height:62px
+}
+.playful #modal:has(.garden-visit) .dialoghead h2{font-size:1.3rem;letter-spacing:-.04em;font-weight:770;line-height:1.22;color:inherit}
+.playful #modal:has(.garden-visit) #close{border:0;box-shadow:none;background:#fff8;color:inherit;padding:10px}
+.playful #modal:has(.garden-visit) #close .ui-icon{width:23px;height:23px}
+.playful #modal .garden-visit{padding:0;text-align:left;display:flex;flex-direction:column;min-height:calc(100dvh - 62px)}
+.playful #modal .garden-visual{
+ position:relative;isolation:isolate;background:linear-gradient(#b5eafa,#dcf9fc 54%,#fff5ce);overflow:hidden;
+ flex:1 0 auto;height:clamp(338px,54dvh,540px);max-height:640px
+}
+.playful .garden-sky{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.playful .garden-sky i{position:absolute;background:white;width:4px;height:4px;border-radius:50%;animation:garden-glint 3.1s ease-in-out infinite}
+.playful .garden-sky i:nth-child(3n){width:10px;height:13px;clip-path:polygon(50% 0%,63% 36%,100% 50%,63% 63%,50% 100%,36% 63%,0 50%,36% 36%)}
+.playful .garden-sky b{position:absolute;left:1%;top:27%;width:25%;height:5%;border-radius:60px;color:#fff;opacity:.75;background:currentColor;animation:cloud-glide 13s ease-in-out infinite alternate}
+.playful .garden-sky b:before,.playful .garden-sky b:after{content:"";position:absolute;bottom:5%;left:20%;background:currentColor;border-radius:50%;width:41%;aspect-ratio:1}
+.playful .garden-sky b:after{width:28%;left:56%}
+.playful .garden-sky b:nth-of-type(2){top:15%;left:82%;animation-delay:-8s;opacity:.59}
+.playful .garden-sky b:last-child{top:57%;left:75%;width:35%;animation-delay:-2s;opacity:.47}
+[data-theme=night] .playful #modal:has(.garden-visit) .dialoghead{background:#122840;color:#eafaff}
+[data-theme=night] .playful #modal:has(.garden-visit) #close{background:#ffffff18}
+[data-theme=night] .playful #modal .garden-visual{background:radial-gradient(ellipse at 60% 84%,#40899866,transparent 55%),linear-gradient(#122840,#244572 56%,#84679a)}
+[data-theme=night] .playful .garden-sky b{color:#a4d9ff;opacity:.12}
+.playful #garden-scene{position:absolute;inset:13% 0 6%;z-index:1;touch-action:pan-y}
+.playful #garden-scene:before{content:"";position:absolute;bottom:0;left:14%;right:14%;height:12%;background:radial-gradient(ellipse,#12445039,transparent 71%)}
+.playful #garden-scene :is(canvas,img){display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0;border:0;border-radius:0;touch-action:pan-y}
+.playful #garden-scene img{animation:garden-drift 4s ease-in-out infinite}
+.playful #garden-scene[data-engine="3d"] img{visibility:hidden}
+.playful #garden-scene[data-engine="poster"] canvas{visibility:hidden}
+.playful #modal .garden-suns{position:absolute;z-index:2;inset:0;pointer-events:none}
+.playful #modal .garden-suns [data-sun]{
+ position:absolute;left:19%;top:15%;translate:-50% -50%;width:clamp(52px,15vw,73px);min-height:48px;aspect-ratio:1;
+ border:0;background:none;box-shadow:none;padding:2px;pointer-events:auto;
+}
+.playful #modal .garden-suns [data-sun="1"]{left:50%;top:9%}
+.playful #modal .garden-suns [data-sun="2"]{left:81%}
+.playful #modal .garden-suns .btn-label{width:100%;display:block;animation:garden-drift 3s ease-in-out infinite}
+.playful #modal .garden-suns [data-sun="1"] .btn-label{animation-delay:-2s}
+.playful #modal .garden-suns [data-sun="2"] .btn-label{animation-delay:-1s}
+.playful #modal .garden-suns svg{width:100%;display:block;filter:drop-shadow(0 4px 6px #9c641633) drop-shadow(0 0 9px #fff58766)}
+.playful #modal .garden-suns [data-sun]:disabled{opacity:1;pointer-events:none}
+.playful #modal .garden-suns [data-sun]:disabled .btn-label{animation:collect-sun .42s ease-out both}
+.playful #modal .garden-visual .twinkle{position:absolute;top:52%;left:50%;height:11px;width:7px;border-radius:3px;pointer-events:none;z-index:3;animation:blossom-spark 1s ease-out both}
+.playful #modal .garden-sheet{
+ position:relative;z-index:2;margin-top:-22px;background:var(--paper);border-radius:26px 26px 0 0;
+ padding:23px clamp(18px,5.5vw,28px) max(24px,env(safe-area-inset-bottom));
+}
+.playful #modal .garden-sheet h3{font-size:1.09rem;font-weight:755;letter-spacing:-.035em;line-height:1.3;color:var(--ink);margin:0}
+.playful #modal .garden-sheet p{font-size:.86rem;line-height:1.5;color:var(--sub);margin:5px 0 0;max-width:25em;text-wrap:pretty}
+.playful #modal .sun-task,.playful #modal .garden-water>div{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.playful #modal .sun-count{flex:none;display:flex;align-items:center;gap:6px;color:var(--amber);background:var(--gold);padding:9px 13px;border-radius:20px;font-size:.92rem}
+.playful #modal .sun-count .ui-icon{width:19px;height:19px}
+.playful #modal #garden-replay{background:var(--gold);color:var(--amber);font-size:.84rem;border-radius:18px;min-height:44px;padding:9px 13px;flex:none;border:0;box-shadow:none}
+.playful #modal .garden-water{padding-top:18px;border-top:1px solid var(--edge);margin-top:19px}
+.playful #modal .garden-water h3{font-size:1rem}
+.playful #modal .garden-water strong{font-size:.94rem;color:var(--primary);text-align:right;letter-spacing:-.02em}
+.playful #modal .garden-water progress{display:block;width:100%;height:9px;appearance:none;border:none;border-radius:9px;overflow:hidden;margin:12px 0 18px;background:var(--ice);accent-color:var(--button)}
+.playful #modal .garden-water progress::-webkit-progress-bar{background:var(--ice)}
+.playful #modal .garden-water progress::-webkit-progress-value{background:var(--button);border-radius:9px}
+.playful #modal .garden-water button{min-width:0;min-height:48px;flex:1;padding:10px 5px;border-radius:16px;font-size:.91rem}
+.playful #modal .garden-water .ghost{border:1px solid var(--line)}
+.playful #modal .garden-water .ghost .ui-icon{display:none}
+@media (max-width:355px){
+ .playful #modal .garden-sheet h3{font-size:1rem}
+ .playful #modal .garden-sheet p{font-size:.8125rem}
+ .playful #modal .garden-water button{font-size:.82rem}
+ .playful #modal .garden-water h3,.playful #modal .garden-water strong{font-size:.88rem}
+ .playful #modal .sun-count{padding:7px 9px}
+}
+@media (orientation:landscape) and (max-height:550px){
+ .playful #modal:has(.garden-visit){width:100%;background:#b5eafa}
+ [data-theme=night] .playful #modal:has(.garden-visit){background:#122840}
+ .playful #modal .garden-visit{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;min-height:calc(100dvh - 62px)}
+ .playful #modal .garden-visual{min-height:258px;height:100%;border-radius:0 0 0 0}
+ .playful #modal .garden-sheet{margin:0;padding:16px;border-radius:23px 0 0 0}
+ .playful #modal .garden-suns [data-sun]{width:48px;top:15%}
+ .playful #modal .garden-suns [data-sun="1"]{top:10%}
+ .playful #modal .sun-count{padding:6px 10px}
+}
+@keyframes cloud-glide{from{transform:translateX(-25%)}to{transform:translateX(38%)}}
+@keyframes garden-drift{0%,100%{transform:translateY(-3px)}50%{transform:translateY(4px)}}
+@keyframes garden-glint{0%,100%{opacity:.36}50%{opacity:1}}
+@keyframes collect-sun{0%{transform:scale(1)}60%{transform:scale(1.22)}100%{transform:scale(.54);opacity:.4}}
+@keyframes blossom-spark{0%{opacity:1;transform:translate(0) rotate(0)}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(380deg)}}
+@media (prefers-reduced-motion:reduce){
+ .playful #modal .garden-visit *{animation:none!important}
+ .playful #modal .garden-suns [data-sun]:disabled{opacity:.35}
+}
+/* Phone portrait layouts give the garden its own compact button, with
+   the action text on the inside, clear of the floating Add position. */
+@media (orientation:portrait) and (max-width:600px) {
+ .playful #app .card.water-garden .water-scene{margin-top:10px}
+ .playful #app .card.water-garden #visit-garden{align-self:start;width:clamp(112px,36vw,138px);padding:4px 4px 4px 8px}
+ .playful #app .card.water-garden #visit-garden .btn-label{display:flex;align-items:center;flex-direction:row-reverse;gap:2px}
+ .playful #app .card.water-garden #visit-garden small{margin:0;text-wrap:balance;overflow-wrap:normal;min-width:min-content}
+ .playful #app .water-garden #visit-garden .garden-icon{height:auto;min-width:0;flex:0 1 44px}
+ .playful #app #visit-garden .plant-art{width:44px;max-width:100%;height:auto}
+ .playful #app .card.water-garden .actions{display:flex;flex-wrap:wrap}
+ .playful #app .card.water-garden .actions button{flex:1 1 max-content;padding-inline:10px}
+ .playful #app .card.water-garden .actions #water-undo{padding-inline-end:40px}
+}
